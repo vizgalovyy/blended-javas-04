@@ -104,3 +104,52 @@ jsProducts.addEventListener('click', event => {
   }
   openProductModal(product);
 });
+
+// task-04
+
+const modal = document.querySelector('.js-modal');
+const closeButton = document.querySelector('.js-modal-close');
+const modalImage = document.querySelector('.js-modal-image');
+const modalTitle = document.querySelector('.js-modal-title');
+const modalPrice = document.querySelector('.js-modal-price');
+const modalSales = document.querySelector('.js-modal-sales');
+
+function openProductModal(product) {
+  const {
+    name,
+    price,
+    image,
+    sales: { week },
+  } = product;
+  modalImage.src = image;
+  modalImage.alt = name;
+  modalTitle.textContent = name;
+  modalPrice.textContent = `${price} грн`;
+  modalSales.textContent = `Продажів за тиждень: ${week}`;
+  modal.classList.add('is-open');
+
+  window.addEventListener('keydown', onEscapeKeydown);
+  closeButton.addEventListener('click', closeProductModal);
+  modal.addEventListener('click', onBackdropClick);
+}
+function closeProductModal() {
+  modal.classList.remove('is-open');
+
+  window.removeEventListener('keydown', onEscapeKeydown);
+  closeButton.removeEventListener('click', closeProductModal);
+  modal.removeEventListener('click', onBackdropClick);
+}
+function onEscapeKeydown(event) {
+  if (event.code !== 'Escape') {
+    return;
+  }
+  closeProductModal();
+}
+function onBackdropClick(event) {
+  if (event.target !== event.currentTarget) {
+    return;
+  }
+  closeProductModal();
+}
+
+// task-05
