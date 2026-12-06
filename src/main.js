@@ -91,3 +91,16 @@ jsSearchForm.addEventListener('submit', event => {
 });
 
 // task-03
+
+jsProducts.addEventListener('click', event => {
+  const jsDetails = event.target.closest('.js-details');
+  if (!jsDetails) {
+    return;
+  }
+  const jsId = Number(jsDetails.getAttribute('data-id'));
+  const product = products.find(product => product.id === jsId);
+  if (!product) {
+    return;
+  }
+  openProductModal(product);
+});
