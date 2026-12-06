@@ -75,3 +75,19 @@ function renderProducts(items) {
 renderProducts(products);
 
 // task-02
+
+const jsSearchForm = document.querySelector('.js-search-form');
+
+jsSearchForm.addEventListener('submit', event => {
+  event.preventDefault();
+
+  const formData = new FormData(event.target);
+  const query = formData.get('query').trim().toLowerCase();
+  const filterProduct = products.filter(product =>
+    product.name.toLowerCase().includes(query)
+  );
+  renderProducts(filterProduct);
+  jsSearchForm.reset();
+});
+
+// task-03
