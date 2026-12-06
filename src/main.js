@@ -48,3 +48,30 @@ const sales = {
     { label: '4 тиждень', value: 108 },
   ],
 };
+
+// task-01
+const jsProducts = document.querySelector('.js-products');
+
+function renderProducts(items) {
+  if (items.length === 0) {
+    return (jsProducts.innerHTML = '<li>Товарів не знайдено</li>');
+  }
+  const markup = items
+    .map(({ id, name, price, category, image }) => {
+      return `<li class="product">
+        <img src="${image}" alt="${name}" />
+        <h2>${name}</h2>
+        <p>${category}</p>
+        <p>${price} грн</p>
+        <button class="js-details" type="button" data-id="${id}">
+          Детальніше
+        </button>
+      </li>`;
+    })
+    .join('');
+  jsProducts.innerHTML = markup;
+}
+
+renderProducts(products);
+
+// task-02
